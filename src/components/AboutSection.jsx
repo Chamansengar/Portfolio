@@ -60,7 +60,7 @@ export default function AboutSection() {
 
         <div className="principles-grid">
           {PRINCIPLES.map((p) => (
-            <article key={p.num} className="principle-card" style={{ '--p-accent': p.accent }}>
+            <article key={p.num} className="principle-card cursor-card" data-tilt style={{ '--p-accent': p.accent }}>
               <span className="mono-num" style={{ color: p.accent }}>{p.num}</span>
               <h3>{p.title}</h3>
               <p>{p.description}</p>

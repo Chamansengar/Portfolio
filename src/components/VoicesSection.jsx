@@ -11,7 +11,7 @@ export default function VoicesSection() {
 
         <div className="voices-grid">
           {VOICES.map((v) => (
-            <article key={v.name} className="voice-card" style={{ '--v-color': v.color }}>
+            <article key={v.name} className="voice-card cursor-card" data-tilt style={{ '--v-color': v.color }}>
               <span className="mono-tag" style={{ color: v.color }}>{v.tag}</span>
               <p className="voice-quote">“{v.quote}”</p>
               <div className="voice-author">

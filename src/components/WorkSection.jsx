@@ -264,7 +264,8 @@ export default function WorkSection() {
             return (
               <article
                 key={project.id}
-                className={`work-card${isFeatured ? ' featured' : ''}${isOffset ? ' offset-col' : ''}`}
+                className={`work-card cursor-card${isFeatured ? ' featured' : ''}${isOffset ? ' offset-col' : ''}`}
+                data-tilt
                 style={{ '--card-accent': project.accent, '--card-secondary': project.secondary }}
                 onClick={() => {
                   setSelected(project);

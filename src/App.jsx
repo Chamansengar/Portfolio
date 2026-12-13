@@ -8,6 +8,7 @@ import WorkSection from './components/WorkSection.jsx';
 import InitiativesSection from './components/InitiativesSection.jsx';
 import VoicesSection from './components/VoicesSection.jsx';
 import Footer from './components/Footer.jsx';
+import CursorDynamics from './components/CursorDynamics.jsx';
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -58,6 +59,8 @@ export default function App() {
 
   return (
     <>
+      <CursorDynamics theme={theme} />
+
       <Navbar
         scrolled={scrolled}
         menuOpen={menuOpen}

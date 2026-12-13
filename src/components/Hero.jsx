@@ -4,8 +4,10 @@ import { HERO_FOCUS_CHIPS } from '../data/portfolioData.js';
 export default function Hero() {
   const [focusId, setFocusId] = useState('ai');
   const glowRef = useRef(null);
-  const targetRef = useRef({ x: 0, y: 0 });
-  const currentRef = useRef({ x: 0, y: 0 });
+  const displayRef = useRef(null);
+  const portraitRef = useRef(null);
+  const targetRef = useRef({ nx: 0, ny: 0 });
+  const currentRef = useRef({ nx: 0, ny: 0 });
   const activeFocus = HERO_FOCUS_CHIPS.find((c) => c.id === focusId) || HERO_FOCUS_CHIPS[0];
 
   useEffect(() => {
@@ -16,13 +18,24 @@ export default function Hero() {
     const tick = () => {
       const cur = currentRef.current;
       const tgt = targetRef.current;
-      // Low-pace damped interpolation for slow, steady glow drift
-      cur.x += (tgt.x - cur.x) * 0.025;
-      cur.y += (tgt.y - cur.y) * 0.025;
+      // Smooth steady damping across hero depth layers
+      cur.nx += (tgt.nx - cur.nx) * 0.045;
+      cur.ny += (tgt.ny - cur.ny) * 0.045;
 
       if (glowRef.current) {
-        glowRef.current.style.transform = `translate3d(${cur.x.toFixed(2)}px, ${cur.y.toFixed(2)}px, 0)`;
+        glowRef.current.style.transform = `translate3d(${(cur.nx * 90).toFixed(2)}px, ${(cur.ny * 60).toFixed(2)}px, 0)`;
       }
+      if (displayRef.current) {
+        displayRef.current.style.transform = `translate3d(${(cur.nx * -24).toFixed(2)}px, ${(cur.ny * -14).toFixed(2)}px, 0)`;
+      }
+      if (portraitRef.current) {
+        if (window.innerWidth > 760) {
+          portraitRef.current.style.transform = `translate3d(calc(-50% + ${(cur.nx * 28).toFixed(2)}px), ${(cur.ny * 14).toFixed(2)}px, 0)`;
+        } else {
+          portraitRef.current.style.transform = '';
+        }
+      }
+
       rafId = requestAnimationFrame(tick);
     };
 
@@ -34,11 +47,11 @@ export default function Hero() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    targetRef.current = { x: nx * 90, y: ny * 60 };
+    targetRef.current = { nx, ny };
   };
 
   const handleMouseLeave = () => {
-    targetRef.current = { x: 0, y: 0 };
+    targetRef.current = { nx: 0, ny: 0 };
   };
 
   return (
@@ -48,12 +61,12 @@ export default function Hero() {
       <div className="container hero-stage">
         <p className="hero-greeting">Namaste, I’m</p>
 
-        <h1 className="hero-display" aria-label="Chaman Sengar">
+        <h1 className="hero-display" ref={displayRef} aria-label="Chaman Sengar">
           <span>CHAMAN</span>
           <span className="display-outline">SENGAR</span>
         </h1>
 
-        <div className="hero-portrait-wrap">
+        <div className="hero-portrait-wrap" ref={portraitRef}>
           <div className="portrait-backlight" aria-hidden="true" />
           <img
             src={`${import.meta.env.BASE_URL}assets/profile-cutout.png`}
@@ -69,7 +82,7 @@ export default function Hero() {
         </div>
 
         <div className="hero-positioning">
-          <div className="hero-pos-backdrop">
+          <div className="hero-pos-backdrop cursor-card">
             <div className="hero-focus-tabs" role="tablist" aria-label="Primary focus areas">
               {HERO_FOCUS_CHIPS.map((chip) => (
                 <button
