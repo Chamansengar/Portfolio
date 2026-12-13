@@ -4,6 +4,74 @@ import { SELECTED_WORK } from '../data/portfolioData.js';
 function ProjectMockup({ project }) {
   const [mode, setMode] = useState(0);
 
+  if (project.mockType === 'snapate') {
+    const modes = [
+      {
+        label: 'AI SCAN',
+        stats: [
+          { val: '640 kcal', sub: 'Grilled Bowl · Gemini', color: project.accent },
+          { val: '42g P · 58g C', sub: '22g Fat · 9g Fiber', color: undefined },
+          { val: 'Firebase', sub: 'Cloud Storage Pipe', color: project.secondary }
+        ],
+        barValues: [58, 84, 72, 91, 68, 88, 94, 76, 86, 92]
+      },
+      {
+        label: 'GOAL PACE',
+        stats: [
+          { val: '1,840 kcal', sub: 'Mifflin-St Jeor TDEE', color: project.accent },
+          { val: '0.50 kg/wk', sub: '7,700 kcal/kg Model', color: undefined },
+          { val: '50% Goal', sub: 'Milestone Roadmap', color: project.secondary }
+        ],
+        barValues: [90, 82, 74, 68, 62, 56, 51, 47, 43, 38]
+      },
+      {
+        label: 'STREAK XP',
+        stats: [
+          { val: '14 Days', sub: 'Firestore Streak Engine', color: project.accent },
+          { val: '+20 XP / Meal', sub: '+40 XP Full-Day Bonus', color: undefined },
+          { val: 'Recharts', sub: 'Adherence & Macros', color: project.secondary }
+        ],
+        barValues: [45, 65, 70, 82, 78, 90, 88, 95, 92, 100]
+      }
+    ];
+    const current = modes[mode];
+    return (
+      <div className="mock-canvas">
+        <div className="mock-tabs" onClick={(e) => e.stopPropagation()}>
+          {modes.map((m, i) => (
+            <button
+              key={m.label}
+              type="button"
+              className={`mock-tab${mode === i ? ' active' : ''}`}
+              onClick={() => setMode(i)}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <div className="mock-metrics">
+          {current.stats.map((s) => (
+            <div key={s.sub} className="mock-stat">
+              <strong style={s.color ? { color: s.color } : undefined}>{s.val}</strong>
+              <span>{s.sub}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mock-bars" aria-hidden="true">
+          {current.barValues.map((h, i) => (
+            <span
+              key={i}
+              style={{
+                height: `${h}%`,
+                background: `linear-gradient(to top, ${project.accent}33, ${i % 2 === 0 ? project.accent : project.secondary})`
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (project.mockType === 'deepfake') {
     const modes = [
       { label: 'IMAGE', score: '96.4%', flag: 'Grad-CAM Focus' },
@@ -152,7 +220,8 @@ export default function WorkSection() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const visibleProjects = SELECTED_WORK.filter((p) => filter === 'all' || p.category === filter);
+  const visibleProjects = SELECTED_WORK.filter((p) => filter === 'all' || p.categories.includes(filter));
+  let gridColCounter = 0;
 
   return (
     <section className="section" id="work">
@@ -169,7 +238,7 @@ export default function WorkSection() {
           <div className="filter-pills" role="tablist" aria-label="Filter projects">
             {[
               ['all', 'All Systems'],
-              ['ai', 'AI / Forensics'],
+              ['ai', 'AI / ML'],
               ['realtime', 'Real-Time'],
               ['fullstack', 'Full-Stack']
             ].map(([val, label]) => (
@@ -188,50 +257,55 @@ export default function WorkSection() {
         </div>
 
         <div className="work-grid">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.id}
-              className="work-card"
-              style={{ '--card-accent': project.accent, '--card-secondary': project.secondary }}
-              onClick={() => {
-                setSelected(project);
-                setModalTab('pipeline');
-              }}
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
+          {visibleProjects.map((project) => {
+            const isFeatured = Boolean(project.featured && filter === 'all');
+            const isOffset = !isFeatured && gridColCounter++ % 2 === 1;
+
+            return (
+              <article
+                key={project.id}
+                className={`work-card${isFeatured ? ' featured' : ''}${isOffset ? ' offset-col' : ''}`}
+                style={{ '--card-accent': project.accent, '--card-secondary': project.secondary }}
+                onClick={() => {
                   setSelected(project);
                   setModalTab('pipeline');
-                }
-              }}
-            >
-              <div className="work-visual">
-                <div className="mock-topbar">
-                  <span>{project.title.toUpperCase()}</span>
-                  <span className="mock-pill" style={{ color: project.accent, borderColor: `${project.accent}55` }}>
-                    {project.status}
-                  </span>
+                }}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelected(project);
+                    setModalTab('pipeline');
+                  }
+                }}
+              >
+                <div className="work-visual">
+                  <div className="mock-topbar">
+                    <span>{project.title.toUpperCase()}</span>
+                    <span className="mock-pill" style={{ color: project.accent, borderColor: `${project.accent}55` }}>
+                      {project.status}
+                    </span>
+                  </div>
+                  <ProjectMockup project={project} />
                 </div>
-                <ProjectMockup project={project} />
-              </div>
 
-              <div className="work-card-head">
-                <h3 className="work-title">{project.title}</h3>
-                <span className="work-arrow" aria-hidden="true">↗</span>
-              </div>
+                <div className="work-card-head">
+                  <h3 className="work-title">{project.title}</h3>
+                  <span className="work-arrow" aria-hidden="true">↗</span>
+                </div>
 
-              <p className="work-outcome">{project.outcome}</p>
+                <p className="work-outcome">{project.outcome}</p>
 
-              <div className="work-tags">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="work-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+                <div className="work-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="work-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 

@@ -73,6 +73,9 @@ export default function Footer({ onToast }) {
               <a href="https://www.linkedin.com/in/chaman-sengar-b96bb3368/" target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗
               </a>
+              <a href="https://snapate.vercel.app/" target="_blank" rel="noopener noreferrer">
+                SnapAte Live ↗
+              </a>
               <a href="https://deepfake-detection-web.vercel.app" target="_blank" rel="noopener noreferrer">
                 Deepfake AI Live ↗
               </a>

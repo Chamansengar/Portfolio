@@ -87,9 +87,29 @@ export const PRINCIPLES = [
 
 export const SELECTED_WORK = [
   {
+    id: 'snapate',
+    title: 'SnapAte — AI Nutrition & Goal Intelligence',
+    categories: ['ai', 'fullstack'],
+    featured: true,
+    outcome: 'Tracks meals via Gemini vision scanning, computes Mifflin-St Jeor metabolic targets, and visualizes macro trends with live Firestore streaks.',
+    tags: ['2026', 'Next.js 15', 'TypeScript', 'Google Genkit', 'Firebase', 'Recharts', 'Tailwind CSS'],
+    status: 'LIVE ON VERCEL',
+    accent: '#10B981',
+    secondary: '#F59E0B',
+    repoUrl: 'https://github.com/Chamansengar/SnapAte',
+    liveUrl: 'https://snapate.vercel.app/',
+    pipeline: ['Meal Photo / Pantry', 'Google Genkit (Gemini)', 'Mifflin-St Jeor & TDEE', 'Firebase Storage & Firestore', 'Recharts & XP Streaks'],
+    highlights: [
+      'Multimodal AI food scanner estimates dish portions, calories, macros, fiber, and micronutrients via Google Genkit + Gemini.',
+      'Clinical BMR, BMI spectrum, TDEE multipliers, and 7,700 kcal/kg Days-to-Goal countdown with 0.25 / 0.50 / 0.75 kg/wk pace toggles and milestone checkpoints.',
+      'Real-time Firestore streak engine with automatic daily consistency checks, +20 XP meal gamification, Recharts analytics, and AI Recipe Studio.'
+    ],
+    mockType: 'snapate'
+  },
+  {
     id: 'deepfake-web',
     title: 'Deepfake Detection AI',
-    category: 'ai',
+    categories: ['ai', 'fullstack'],
     outcome: 'Detects synthetic faces, tampered video frames, and cloned voices with Grad-CAM visual explainability.',
     tags: ['2026', 'FastAPI', 'PyTorch', 'Docker'],
     status: 'LIVE ON VERCEL',
@@ -108,7 +128,7 @@ export const SELECTED_WORK = [
   {
     id: 'convo',
     title: 'Convo — P2P Video Platform',
-    category: 'realtime',
+    categories: ['realtime', 'fullstack'],
     outcome: 'Enables encrypted peer-to-peer video calls, screen sharing, and local .webm recording without relay servers.',
     tags: ['2026', 'WebRTC', 'React', 'Node.js'],
     status: 'LIVE ON VERCEL',
@@ -127,7 +147,7 @@ export const SELECTED_WORK = [
   {
     id: 'collab-edit',
     title: 'CollabEdit — CRDT Workspace',
-    category: 'fullstack',
+    categories: ['fullstack', 'realtime'],
     outcome: 'Synchronizes concurrent Markdown edits across multiple users with zero conflicts and full version rollback.',
     tags: ['2026', 'MERN', 'Socket.IO', 'Yjs CRDT'],
     status: 'OPEN SOURCE',
@@ -146,7 +166,7 @@ export const SELECTED_WORK = [
   {
     id: 'deepfake-engine',
     title: 'Spatial-Temporal Forensics Engine',
-    category: 'ai',
+    categories: ['ai'],
     outcome: 'Scores video sequences and voice clones using InceptionResnetV1, Transformer/LSTM layers, and Mel-Spectrogram jitter.',
     tags: ['2026', 'PyTorch', 'Wav2Vec2', 'Gradio'],
     status: '★ 1 ON GITHUB',

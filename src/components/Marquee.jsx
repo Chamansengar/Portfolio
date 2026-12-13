@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 
 const KEYWORDS = [
+  'SNAPATE NUTRITION AI',
+  'NEXT.JS 15 & GENKIT',
   'MULTIMODAL DEEPFAKE AI',
   'MERN FULL-STACK',
   'WEBRTC & E2EE',
