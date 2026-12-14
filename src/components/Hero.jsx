@@ -6,6 +6,8 @@ export default function Hero() {
   const glowRef = useRef(null);
   const displayRef = useRef(null);
   const portraitRef = useRef(null);
+  const backlightRef = useRef(null);
+  const portraitImgRef = useRef(null);
   const targetRef = useRef({ nx: 0, ny: 0 });
   const currentRef = useRef({ nx: 0, ny: 0 });
   const activeFocus = HERO_FOCUS_CHIPS.find((c) => c.id === focusId) || HERO_FOCUS_CHIPS[0];
@@ -29,11 +31,21 @@ export default function Hero() {
         displayRef.current.style.transform = `translate3d(${(cur.nx * -24).toFixed(2)}px, ${(cur.ny * -14).toFixed(2)}px, 0)`;
       }
       if (portraitRef.current) {
-        if (window.innerWidth > 760) {
+        if (window.innerWidth > 960) {
           portraitRef.current.style.transform = `translate3d(calc(-50% + ${(cur.nx * 28).toFixed(2)}px), ${(cur.ny * 14).toFixed(2)}px, 0)`;
         } else {
           portraitRef.current.style.transform = '';
         }
+      }
+      if (backlightRef.current) {
+        backlightRef.current.style.transform = `translate3d(calc(-50% + ${(cur.nx * 56).toFixed(1)}px), ${(cur.ny * 36).toFixed(1)}px, 0)`;
+      }
+      if (portraitImgRef.current) {
+        const sx = (-cur.nx * 28).toFixed(1);
+        const sy = (10 - cur.ny * 20).toFixed(1);
+        const ax = (cur.nx * 24).toFixed(1);
+        const ay = (cur.ny * 16).toFixed(1);
+        portraitImgRef.current.style.filter = `contrast(1.05) saturate(0.98) drop-shadow(${sx}px ${sy}px 20px rgba(0, 0, 0, 0.78)) drop-shadow(${ax}px ${ay}px 28px var(--accent-glow))`;
       }
 
       rafId = requestAnimationFrame(tick);
@@ -67,8 +79,9 @@ export default function Hero() {
         </h1>
 
         <div className="hero-portrait-wrap" ref={portraitRef}>
-          <div className="portrait-backlight" aria-hidden="true" />
+          <div className="portrait-backlight" ref={backlightRef} aria-hidden="true" />
           <img
+            ref={portraitImgRef}
             src={`${import.meta.env.BASE_URL}assets/profile-cutout.png`}
             onError={(e) => {
               e.currentTarget.onerror = null;
