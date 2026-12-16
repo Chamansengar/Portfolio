@@ -135,7 +135,7 @@ export const SELECTED_WORK = [
     accent: '#06B6D4',
     secondary: '#818CF8',
     repoUrl: 'https://github.com/Chamansengar/Video-Conferencing-Application',
-    liveUrl: 'https://convo-frontend-gules.vercel.app',
+    liveUrl: 'https://convo-o3sr.onrender.com',
     pipeline: ['JWT / Guest Entry', 'Node Signaling', 'Direct WebRTC Mesh', 'AES Insertable Streams', 'Chat & .webm Capture'],
     highlights: [
       'Direct browser-to-browser WebRTC media streams for minimal latency.',
