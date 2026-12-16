@@ -116,7 +116,7 @@ export const SELECTED_WORK = [
     accent: '#F59E0B',
     secondary: '#FB7185',
     repoUrl: 'https://github.com/Chamansengar/Deepfake_detection_Web',
-    liveUrl: 'https://deepfake-detection-web.vercel.app',
+    liveUrl: 'https://deepshield-frontend-vert.vercel.app/',
     pipeline: ['Media Ingest', 'MTCNN + Frame Sampler', 'PyTorch / Transformer', 'Grad-CAM & Wav2Vec2', 'Forensic Verdict'],
     highlights: [
       'Multi-modal forensic pipeline spanning images, video clips, and voice recordings.',
