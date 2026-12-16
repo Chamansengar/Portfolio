@@ -76,10 +76,10 @@ export default function Footer({ onToast }) {
               <a href="https://snapate.vercel.app/" target="_blank" rel="noopener noreferrer">
                 SnapAte Live ↗
               </a>
-              <a href="https://deepfake-detection-web.vercel.app" target="_blank" rel="noopener noreferrer">
+              <a href="https://deepshield-frontend-vert.vercel.app/" target="_blank" rel="noopener noreferrer">
                 Deepfake AI Live ↗
               </a>
-              <a href="https://convo-frontend-gules.vercel.app" target="_blank" rel="noopener noreferrer">
+              <a href="https://convo-o3sr.onrender.com" target="_blank" rel="noopener noreferrer">
                 Convo Live ↗
               </a>
             </div>

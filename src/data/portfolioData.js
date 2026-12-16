@@ -131,7 +131,7 @@ export const SELECTED_WORK = [
     categories: ['realtime', 'fullstack'],
     outcome: 'Enables encrypted peer-to-peer video calls, screen sharing, and local .webm recording without relay servers.',
     tags: ['2026', 'WebRTC', 'React', 'Node.js'],
-    status: 'LIVE ON VERCEL',
+    status: 'LIVE ON RENDER',
     accent: '#06B6D4',
     secondary: '#818CF8',
     repoUrl: 'https://github.com/Chamansengar/Video-Conferencing-Application',
