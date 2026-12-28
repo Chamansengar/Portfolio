@@ -82,10 +82,10 @@ export default function Hero() {
           <div className="portrait-backlight" ref={backlightRef} aria-hidden="true" />
           <img
             ref={portraitImgRef}
-            src={`${import.meta.env.BASE_URL}assets/profile-cutout.png`}
+            src={`${import.meta.env.BASE_URL}assets/profile-cutout.png?v=2`}
             onError={(e) => {
               e.currentTarget.onerror = null;
-              e.currentTarget.src = `${import.meta.env.BASE_URL}assets/profile.jpg`;
+              e.currentTarget.src = `${import.meta.env.BASE_URL}assets/profile.jpg?v=2`;
             }}
             alt="Portrait of Chaman Sengar"
             className="hero-portrait"

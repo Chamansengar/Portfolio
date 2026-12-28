@@ -486,7 +486,9 @@ main {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: clamp(275px, 33vw, 435px);
+  width: clamp(260px, 31vw, 415px);
+  display: flex;
+  justify-content: center;
   z-index: 2;
   pointer-events: none;
   will-change: transform;
@@ -507,12 +509,15 @@ main {
 }
 
 .hero-portrait {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(380px, 66vh, 580px);
   height: auto;
+  object-fit: contain;
   filter: contrast(1.05) saturate(0.98) drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.75)) drop-shadow(0px 0px 26px var(--accent-glow));
   will-change: filter;
-  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 .portrait-vignette {
@@ -1782,10 +1787,78 @@ main {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Starting Page Paper Burn Reveal (Bottom-Left -> Upper-Right)
+   -------------------------------------------------------------------------- */
+.paper-burn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.paper-burn-canvas,
+.paper-embers-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.paper-burn-fallback {
+  background: linear-gradient(45deg, #2a180d 0%, #c8b292 45%, #ebe0cc 100%);
+  animation: paperFallbackWipe 2.1s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+
+@keyframes paperFallbackWipe {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0);
+    opacity: 0;
+  }
+}
+
+.paper-skip-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  pointer-events: auto;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  color: #2A1B0E;
+  background: rgba(255, 248, 232, 0.65);
+  border: 1px solid rgba(42, 27, 14, 0.25);
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.paper-skip-btn:hover {
+  background: rgba(255, 248, 232, 0.92);
+  transform: translateY(-1px);
+}
+
+.replay-btn {
+  transition: color 0.2s ease;
+}
+
+.replay-btn:hover {
+  color: var(--accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  *:not(.paper-burn-canvas),
+  *:not(.paper-burn-canvas)::before,
+  *:not(.paper-burn-canvas)::after {
     scroll-behavior: auto !important;
   }
 }

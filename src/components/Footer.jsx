@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function Footer({ onToast }) {
+export default function Footer({ onToast, onReplayIntro }) {
   const [clock, setClock] = useState('--:--:-- IST');
 
   useEffect(() => {
@@ -88,6 +88,9 @@ export default function Footer({ onToast }) {
 
         <div className="footer-bottom">
           <span className="mono-tag">&copy; 2026 CHAMAN SENGAR</span>
+          <button type="button" className="mono-tag replay-btn" onClick={onReplayIntro}>
+            Replay Burn Intro ↻
+          </button>
           <span className="mono-tag">REACT 18 · VITE · EDITORIAL DARK</span>
         </div>
       </div>

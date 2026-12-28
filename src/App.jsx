@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { COLOR_THEMES } from './data/portfolioData.js';
 import Navbar from './components/Navbar.jsx';
 import Hero from './components/Hero.jsx';
@@ -9,12 +9,21 @@ import InitiativesSection from './components/InitiativesSection.jsx';
 import VoicesSection from './components/VoicesSection.jsx';
 import Footer from './components/Footer.jsx';
 import CursorDynamics from './components/CursorDynamics.jsx';
+import PaperBurnIntro from './components/PaperBurnIntro.jsx';
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showBurnIntro, setShowBurnIntro] = useState(true);
+  const [burnKey, setBurnKey] = useState(0);
   const [toast, setToast] = useState('');
+  const handleIntroComplete = useCallback(() => setShowBurnIntro(false), []);
+  const handleReplayBurn = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setBurnKey((k) => k + 1);
+    setShowBurnIntro(true);
+  }, []);
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('chaman-react-mood');
     return COLOR_THEMES.find((t) => t.id === saved) || COLOR_THEMES[0];
@@ -59,6 +68,8 @@ export default function App() {
 
   return (
     <>
+      {showBurnIntro && <PaperBurnIntro key={burnKey} onComplete={handleIntroComplete} />}
+
       <CursorDynamics theme={theme} />
 
       <Navbar
@@ -78,7 +89,7 @@ export default function App() {
         <VoicesSection />
       </main>
 
-      <Footer onToast={triggerToast} />
+      <Footer onToast={triggerToast} onReplayIntro={handleReplayBurn} />
 
       <a href="#hero" className={`back-to-top${showTop ? ' visible' : ''}`} aria-label="Back to top">
         <span>Back to Top</span>
